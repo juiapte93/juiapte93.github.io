@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Washington EV Adoption Trends | Jui Apte</title>
+  <meta name="description" content="An analysis of where electric vehicles are catching on across Washington, and whether county income plays a part.">
+  <meta property="og:title" content="Washington EV Adoption Trends | Jui Apte">
+  <meta property="og:description" content="An analysis of where electric vehicles are catching on across Washington, and whether county income plays a part.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span aria-hidden="true">JA</span>Jui Apte</a>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#resume">Résumé</a></li>
+          <li><a href="index.html#hobbies">Hobbies</a></li>
+        </ul>
+      </nav>
+      <a class="button outline" href="index.html#contact">Say hello <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+      <button class="button menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+      <header class="case-head">
+        <a class="back" href="index.html#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg> Back to projects</a>
+        <p class="label">Case study / SQL</p>
+        <h1>Washington EV Adoption Trends<span class="dot">.</span></h1>
+        <p class="sub">An analysis of where electric vehicles are catching on across Washington, and whether county income plays a part.</p>
+        <div class="case-art">
+          <figure>
+            <img src="images/wa-ev-income-front.png" width="1480" height="912" alt="Scatter plot of clean-vehicle eligibility rate against median household income by Washington county. The trend line slopes gently down, and San Juan, King, and Snohomish are marked as outliers">
+            <figcaption>Clean-vehicle (CAFV) eligibility against median household income, by county.</figcaption>
+          </figure>
+          <dl class="panel">
+            <div><dt>Project</dt><dd>SQL</dd></div>
+            <div><dt>Data</dt><dd><ul>
+              <li><a href="https://data.wa.gov/Transportation/Electric-Vehicle-Population-Data/f6w7-q2d2">WA electric vehicle population</a></li>
+              <li><a href="https://data.wa.gov/Transportation/Registration-Activity-by-County/ssgv-eewm">WA registrations by county</a></li>
+              <li><a href="https://ofm.wa.gov/data-research/economy/median-household-income-estimates/">WA median household income</a></li>
+              <li><a href="https://www.kaggle.com/datasets/urvishahir/electric-vehicle-specifications-dataset-2025/data">EV specifications (Kaggle)</a></li>
+            </ul></dd></div>
+            <div><dt>Tools</dt><dd>MySQL</dd></div>
+            <div><dt>Skills</dt><dd>Data cleaning, joins, CTEs, window functions, correlation analysis, data visualization</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <section class="case-row">
+        <h2>Problem</h2>
+        <div class="prose">
+          <p>EV adoption varies widely across Washington, and raw counts favor big counties like King. Automakers, policymakers, and utilities need to see where EVs are catching on, and which ones.</p>
+          <p>The goal was to find where EV adoption is highest and fastest-growing, and to test whether county income relates to it.</p>
+        </div>
+      </section>
+      <section class="case-row">
+        <h2>My role</h2>
+        <div class="prose">
+          <p>This was a team project. I led the analysis of clean-vehicle (CAFV) eligibility against county income and model year. I also validated data rules and contributed to joining the datasets.</p>
+        </div>
+      </section>
+      <section class="case-row">
+        <h2>Approach</h2>
+        <div class="prose">
+          <ol class="steps">
+            <li><h3>Join the data</h3><p>I contributed to joining four state and Kaggle datasets by county using MySQL.</p></li>
+            <li><h3>Check the data</h3><p>I validated data rules, such as treating an electric range of 0 as missing, not real.</p></li>
+            <li><h3>Compare counties fairly</h3><p>We ranked counties by adoption rate, because raw counts favor big counties like King.</p></li>
+            <li><h3>Test the income link</h3><p>I led the analysis of clean-vehicle eligibility against county income and model year.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="case-row">
+        <h2>Results</h2>
+        <div class="prose">
+          <dl class="stats">
+            <div><dt>King County’s rank by adoption rate, despite having the most EVs</dt><dd>4th</dd></div>
+            <div><dt>correlation between county income and clean-vehicle eligibility, so income is a weak predictor</dt><dd>−0.29</dd></div>
+            <div><dt>average electric range for model year 2020, up from about 72 miles in 2011</dt><dd>~238 mi</dd></div>
+          </dl>
+          <p class="after-stats">Adoption is highest in larger counties, but the fastest growth is in smaller ones. Grays Harbor, Douglas, and Pacific counties grew quickest from 2022 to 2023, using vehicle model year as a stand-in for adoption timing.</p>
+          <p>Eligibility depends on electric range, and range climbs with model year. That makes a vehicle’s age a stronger driver of eligibility than county income.</p>
+          <figure class="chart">
+            <img src="images/wa-ev-range.png" width="989" height="590" alt="Bubble chart of average electric range by model year. From 2011 to 2020 the average climbs from about 72 to about 238 miles, and the bubbles grow as vehicle counts rise">
+            <figcaption>Average electric range by model year. Years before 2011 have too few vehicles to be reliable. About 65% of Washington records have no verified range, so I used model years up to 2020, and eligibility rates may be understated.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <nav class="case-end" aria-label="Case studies">
+        <a class="back" href="index.html#projects"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2M6.5 3.5L2 8l4.5 4.5"/></svg> Back to projects</a>
+        <a class="back" href="case-converse-sales-decline.html">Next: Converse Sales Decline <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-main">
+        <div>
+          <p class="label">Contact</p>
+          <h2 class="title">Let’s talk<span class="dot">.</span></h2>
+          <p class="lede">Find my work on GitHub. Share a note, or connect with me on LinkedIn.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="index.html#contact">Send a message <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+          <a class="button" href="https://github.com/juiapte93?tab=repositories">GitHub <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+          <a class="button" href="https://www.linkedin.com/in/juiapte">LinkedIn <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+        </div>
+      </div>
+      <div class="contact-end">
+        <p>© 2026 Jui Apte</p>
+        <a href="#top">Back to top <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
