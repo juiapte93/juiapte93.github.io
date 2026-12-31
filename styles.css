@@ -124,7 +124,7 @@ a { color: inherit; }
 .about { display: grid; grid-template-columns: minmax(0, 612px) minmax(0, 424px); justify-content: space-between; align-items: start; gap: 40px; margin-top: 32px; }
 .prose p { color: var(--text); line-height: 1.75; }
 .prose p + p { margin-top: 16px; }
-.headshot { width: 224px; height: auto; margin: 0 auto 28px; border-radius: 50%; }
+.headshot { margin: 0 auto 28px; border-radius: 50%; }
 .panel { padding: 0 24px; border-radius: var(--radius); background: var(--tint); }
 .panel div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
 .panel div + div { border-top: 1px solid var(--tint-line); }
