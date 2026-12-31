@@ -73,7 +73,7 @@ if (form) {
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error("Not sent");
       form.reset();
-      count.textContent = "Up to 300 characters";
+      count.textContent = `Up to ${note.maxLength} characters`;
       status.textContent = "Thank you. Your message is on its way to me.";
     } catch {
       status.textContent = "Sorry, your message didn’t send. Please try again, or reach me on LinkedIn.";
