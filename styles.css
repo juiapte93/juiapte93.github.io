@@ -124,14 +124,22 @@ a { color: inherit; }
 .about { display: grid; grid-template-columns: minmax(0, 612px) minmax(0, 424px); justify-content: space-between; align-items: start; gap: 40px; margin-top: 32px; }
 .prose p { color: var(--text); line-height: 1.75; }
 .prose p + p { margin-top: 16px; }
-/* Beside the text, start the photo level with the top of the heading's letters. */
-@media (min-width: 961px) { .about-side { margin-top: -78px; } }
-.headshot { margin: 0 auto 28px; border-radius: 50%; }
+.headshot { justify-self: center; width: 272px; height: auto; border-radius: 50%; }
 .panel { padding: 0 24px; border-radius: var(--radius); background: var(--tint); }
 .panel div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 14px 0; }
 .panel div + div { border-top: 1px solid var(--tint-line); }
 .panel dt { color: var(--blue); font: 400 14px/1.45 var(--mono); }
 .panel dd { font-size: 14.5px; font-weight: 500; line-height: 1.4; }
+.facts { margin-top: 40px; }
+/* Wide screens: the photo starts level with the heading's letters, and the facts sit side by side below. */
+@media (min-width: 961px) {
+  .headshot { width: 340px; margin-top: -78px; }
+  .facts { display: grid; grid-template-columns: 1fr 1.15fr 2fr; padding: 24px 0; }
+  .facts div { display: block; padding: 0 28px; }
+  .facts div + div { border-top: 0; border-left: 1px solid var(--tint-line); }
+  .facts dt { margin-bottom: 8px; }
+  .facts dd { text-wrap: balance; }
+}
 
 /* Résumé rows */
 .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
