@@ -14,10 +14,16 @@
   <meta property="og:image:height" content="600">
   <meta property="og:image:alt" content="The initials JA in white on a blue square.">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12141d" media="(prefers-color-scheme: dark)">
+  <script>
+    // Apply the saved theme before the page is drawn.
+    document.documentElement.dataset.theme = "system";
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "system"; } catch {}
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5c42a4fd">
-  <script src="script.js?v=738ceeda" defer></script>
+  <link rel="stylesheet" href="styles.css?v=35d5b870">
+  <script src="script.js?v=d85f922c" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to main content</a>
@@ -33,7 +39,15 @@
           <li><a href="#hobbies">Hobbies</a></li>
         </ul>
       </nav>
-      <a class="button outline" href="#contact">Say hello <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+      <div class="header-tools">
+        <fieldset class="theme">
+          <legend class="hidden">Color theme</legend>
+          <label title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg><b>Light</b></span></label>
+          <label title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><b>Dark</b></span></label>
+          <label title="System theme"><input type="radio" name="theme" value="system" autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="1.500"/><path d="M12 16.500V20M8 20h8"/></svg><b>System</b></span></label>
+        </fieldset>
+        <a class="button outline" href="#contact">Say hello <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5l9-9M5 3.5h7.5V11"/></svg></a>
+      </div>
       <button class="button menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
@@ -54,8 +68,8 @@
         <div class="figure">
           <svg viewBox="-153 -107 1067 844" role="img" aria-label="Illustration of a retro computer showing a rising line chart titled Product Metrics">
             <defs>
-              <pattern id="grid" width="48" height="48" x="-7" y="-10" patternUnits="userSpaceOnUse"><path d="M0 0H48M0 0V48" stroke="#c9cff7" stroke-width="3" fill="none"/></pattern>
-              <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#9aa6ee"/></pattern>
+              <pattern id="grid" width="48" height="48" x="-7" y="-10" patternUnits="userSpaceOnUse"><path class="art-grid" d="M0 0H48M0 0V48" stroke-width="3" fill="none"/></pattern>
+              <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle class="art-dots" cx="4" cy="4" r="1.6"/></pattern>
               <pattern id="scan" width="8" height="8" y="136" patternUnits="userSpaceOnUse"><path d="M0 0H8" stroke="#5a69cf" stroke-width="2.4"/></pattern>
               <radialGradient id="fade"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></radialGradient>
               <mask id="soft"><rect x="-153" y="-107" width="1067" height="844" fill="url(#fade)"/></mask>
@@ -74,7 +88,7 @@
               <path d="M106 537H598L563 555H114Z" fill="#adb8f5"/>
               <path d="M172 499L518 497L561 525H137Z"/>
               <g stroke-width="2"><path d="M201 499L190 525"/><path d="M228 499L221 525"/><path d="M256 499L252 525"/><path d="M285 499L284 525"/><path d="M317 499L317 525"/><path d="M348 499L349 525"/><path d="M380 499L383 525"/><path d="M411 499L418 525"/><path d="M442 499L452 525"/><path d="M472 499L484 525"/><path d="M501 499L517 525"/><path d="M176 508H525M167 518H538"/></g>
-              <path d="M628 451C654 460 654 500 602 514" fill="none"/>
+              <path class="art-cable" d="M628 451C654 460 654 500 602 514" fill="none"/>
               <path d="M624 531L636 511L660 506L684 516L690 541L672 552H648L634 547Z"/><path d="M629 524L672 531" stroke-width="2"/>
             </g>
             <rect x="205" y="129" width="300" height="230" rx="24" fill="#293bb6"/><rect x="205" y="129" width="300" height="230" rx="24" fill="url(#scan)"/>
@@ -82,7 +96,7 @@
             <text x="241" y="186" fill="#fff" font-family="Space Mono, monospace" font-size="18.5">&gt; PRODUCT METRICS</text>
             <g fill="none" stroke="#fff" stroke-width="4"><path class="chart-axes" pathLength="1" d="M242 216V311H469"/><path class="chart-line" pathLength="1" d="M269 292L310 267L347 275L390 235L425 248L456 220"/><path d="M242 332H270M280 332H307M317 332H345" stroke="#adbaf5" stroke-width="2"/></g>
             <circle class="chart-dot" cx="456" cy="220" r="7" fill="#fff"/>
-            <g stroke="#2e43c7" stroke-width="4"><path d="M80 158H117M99 140V177M658 346H702M680 324V369M585 47H607M596 36V58M90 395H112M101 384V406"/><path d="M82 328H112M652 201H674" stroke="#98a4ec"/></g>
+            <g class="art-marks" stroke-width="4"><path d="M80 158H117M99 140V177M658 346H702M680 324V369M585 47H607M596 36V58M90 395H112M101 384V406"/><path d="M82 328H112M652 201H674" stroke="#98a4ec"/></g>
           </svg>
           <span class="tl" aria-hidden="true">FIG. 01</span><button class="pause" type="button" aria-label="Pause chart animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="icon-play" d="M4 2.500v11l9-5.500z"/></svg></button>
           <span class="tr" aria-hidden="true">✳&#xFE0E;</span>
