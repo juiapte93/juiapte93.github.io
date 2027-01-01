@@ -20,6 +20,39 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Theme: light, dark, or follow the device. The choice is remembered in this browser only.
+// A short script in each page's head applies it early, so the page never flashes the wrong theme.
+const themeInputs = document.querySelectorAll(".theme input");
+const themeColors = document.querySelectorAll('meta[name="theme-color"]');
+const themeBackgrounds = { light: "#faf9f5", dark: "#12141d" };
+
+function showTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const input of themeInputs) input.checked = input.value === theme;
+  // Colors the browser bar on phones. Each tag keeps its own color when following the device.
+  for (const tag of themeColors) {
+    tag.content = themeBackgrounds[theme] || themeBackgrounds[tag.media.includes("dark") ? "dark" : "light"];
+  }
+}
+function savedTheme() {
+  try {
+    const theme = localStorage.getItem("theme");
+    return theme in themeBackgrounds ? theme : "system";
+  } catch {
+    return "system";
+  }
+}
+for (const input of themeInputs) {
+  input.addEventListener("change", () => {
+    showTheme(input.value);
+    try { localStorage.setItem("theme", input.value); } catch { /* storage is blocked: applies to this page only */ }
+  });
+}
+// Keep other open tabs, and pages reached with the Back button, in step.
+window.addEventListener("storage", () => showTheme(savedTheme()));
+window.addEventListener("pageshow", (event) => { if (event.persisted) showTheme(savedTheme()); });
+showTheme(savedTheme());
+
 // Hero chart: loop only while it is on screen, with a button to pause it.
 const figure = document.querySelector(".figure");
 if (figure) {
