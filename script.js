@@ -53,6 +53,33 @@ window.addEventListener("storage", () => showTheme(savedTheme()));
 window.addEventListener("pageshow", (event) => { if (event.persisted) showTheme(savedTheme()); });
 showTheme(savedTheme());
 
+// Visitor counts, with GoatCounter (no cookies). Set this to the site code: the "name" in name.goatcounter.com.
+// While it is empty, nothing is loaded or counted.
+const goatcounterCode = "juiaptewebsite";
+
+if (goatcounterCode) {
+  // The home page is one page, whether it was opened as "/" or "/index.html".
+  window.goatcounter = { path: (path) => path.replace(/\/index\.html(?=\?|$)/, "/") };
+  const counter = document.createElement("script");
+  counter.async = true;
+  counter.dataset.goatcounter = `https://${goatcounterCode}.goatcounter.com/count`;
+  counter.src = "https://gc.zgo.at/count.js";
+  document.head.append(counter);
+}
+function countEvent(path, title) {
+  // Counting must never get in the way of the page, so a blocked or missing counter is ignored.
+  try { window.goatcounter?.count?.({ path, title, event: true }); } catch { /* not counted */ }
+}
+// Count clicks on links that leave the site: live demo, LinkedIn, GitHub and data sources.
+function countLink(event) {
+  const link = event.target.closest("a[href^='http']");
+  if (!link || event.button > 1 || link.hostname === location.hostname) return;
+  const site = link.hostname.replace(/^www\./, "");
+  countEvent(`click-${site}`, `Clicked a link to ${site}`);
+}
+document.addEventListener("click", countLink);
+document.addEventListener("auxclick", countLink); // middle click
+
 // Hero chart: loop only while it is on screen, with a button to pause it.
 const figure = document.querySelector(".figure");
 if (figure) {
@@ -105,6 +132,7 @@ if (form) {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error("Not sent");
+      countEvent("contact-message-sent", "Sent a contact message");
       form.reset();
       count.textContent = `Up to ${note.maxLength} characters`;
       status.textContent = "Thank you. Your message is on its way to me.";
@@ -119,5 +147,8 @@ if (form) {
 // Résumé page: the button opens the print dialog.
 const printButton = document.querySelector("[data-print]");
 if (printButton) {
-  printButton.addEventListener("click", () => window.print());
+  printButton.addEventListener("click", () => {
+    countEvent("print-resume", "Clicked print résumé");
+    window.print();
+  });
 }
