@@ -144,11 +144,5 @@ if (form) {
   });
 }
 
-// Résumé page: the button opens the print dialog.
-const printButton = document.querySelector("[data-print]");
-if (printButton) {
-  printButton.addEventListener("click", () => {
-    countEvent("print-resume", "Clicked print résumé");
-    window.print();
-  });
-}
+// Résumé page: count downloads of the PDF.
+document.querySelector(".cv a[download]")?.addEventListener("click", () => countEvent("download-resume", "Downloaded résumé PDF"));
