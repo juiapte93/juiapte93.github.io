@@ -20,7 +20,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Theme: light, dark, or follow the device. The choice is remembered in this browser only.
+// Theme: light (the default), dark, or follow the device. The choice is remembered in this browser only.
 // A short script in each page's head applies it early, so the page never flashes the wrong theme.
 const themeInputs = document.querySelectorAll(".theme input");
 const themeColors = document.querySelectorAll('meta[name="theme-color"]');
@@ -37,9 +37,9 @@ function showTheme(theme) {
 function savedTheme() {
   try {
     const theme = localStorage.getItem("theme");
-    return theme in themeBackgrounds ? theme : "system";
+    return theme in themeBackgrounds || theme === "system" ? theme : "light";
   } catch {
-    return "system";
+    return "light";
   }
 }
 for (const input of themeInputs) {
