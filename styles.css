@@ -174,8 +174,6 @@ a { color: inherit; }
 .panel dt { color: var(--blue); font: 400 14px/1.45 var(--mono); }
 .panel dd { font-size: 14.5px; font-weight: 500; line-height: 1.4; }
 .facts { margin-top: 40px; }
-.facts dd { grid-column: 2; }
-.facts dd + dd { margin-top: -2px; }
 /* Wide screens: the photo starts level with the heading's letters, and the facts sit side by side below. */
 @media (min-width: 961px) {
   .headshot { width: 340px; margin-top: -78px; }
@@ -184,7 +182,6 @@ a { color: inherit; }
   .facts div + div { border-top: 0; border-left: 1px solid var(--tint-line); }
   .facts dt { margin-bottom: 8px; }
   .facts dd { text-wrap: balance; }
-  .facts dd + dd { margin-top: 10px; }
 }
 
 /* Hobbies */
@@ -274,6 +271,8 @@ a { color: inherit; }
 .results td:last-child { color: var(--ink); font-weight: 700; }
 .panel ul { list-style: none; }
 .panel li + li { margin-top: 6px; }
+.facts ul { padding-left: 16px; list-style: disc; }
+.facts li::marker { color: var(--blue); }
 .prose .after-stats { margin-top: 28px; }
 .chart { margin: 36px 0 0; }
 .chart img { width: 100%; height: auto; padding: 12px; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
