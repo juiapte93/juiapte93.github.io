@@ -55,7 +55,7 @@ showTheme(savedTheme());
 
 // Visitor counts, with GoatCounter (no cookies). Set this to the site code: the "name" in name.goatcounter.com.
 // While it is empty, nothing is loaded or counted.
-const goatcounterCode = "";
+const goatcounterCode = "juiaptewebsite";
 
 if (goatcounterCode) {
   // The home page is one page, whether it was opened as "/" or "/index.html".
