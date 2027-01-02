@@ -22,11 +22,10 @@
   --radius: 3px;
 }
 
-/* Light and dark values side by side. The page follows the device setting unless the
-   visitor picks a theme in the header. Older browsers keep the light values above. */
+/* Light and dark values side by side. The page is light unless the visitor picks
+   Dark, or System to follow the device. Older browsers keep the light values above. */
 @supports (color: light-dark(#000, #fff)) {
   :root {
-    color-scheme: light dark;
     --bg: light-dark(#faf9f5, #12141d);
     --ink: light-dark(#1d202a, #f2f2f5);
     --text: light-dark(#505466, #d6d7dc);
@@ -40,7 +39,7 @@
     --dots: light-dark(#9aa6ee, #4f5cae);
     --cable: light-dark(#293bb6, #a5b0fb);
   }
-  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="system"] { color-scheme: light dark; }
   :root[data-theme="dark"] { color-scheme: dark; }
 }
 
