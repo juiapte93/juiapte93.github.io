@@ -197,8 +197,6 @@ a { color: inherit; }
   .background dd + dd { margin-top: 0; }
 }
 
-/* Résumé rows */
-
 /* Hobbies */
 .hobbies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; list-style: none; }
 .hobbies li { padding: 20px 20px 24px; border: 1px solid var(--rule); border-radius: var(--radius); }
@@ -318,6 +316,7 @@ a { color: inherit; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .photos { columns: 2; }
+  .case-row { grid-template-columns: 170px minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .site-header .wrap { grid-template-columns: 1fr auto auto; gap: 8px; min-height: 64px; }
@@ -335,6 +334,7 @@ a { color: inherit; }
   .js .site-nav ul { display: block; padding-bottom: 12px; }
   .js .site-nav a { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 17px; }
   .projects, .hobbies { grid-template-columns: minmax(0, 1fr); }
+  .case-row { grid-template-columns: minmax(0, 1fr); }
   .contact-main { flex-direction: column; align-items: flex-start; }
   .contact-form { flex: none; width: 100%; }
 }
